@@ -61,22 +61,22 @@ const sections = [
 
 const Terms = () => {
   return (
-    <div className="min-h-screen bg-white text-slate-800" style={{ fontFamily: "Inter, sans-serif" }}>
+    <div className="min-h-screen bg-transparent text-foreground">
       {/* Sticky top nav */}
-      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+      <header className="sticky top-0 z-50 bg-background/90 backdrop-blur border-b border-border">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-3 flex items-center justify-between">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-heading transition-colors"
           >
             <ArrowLeft size={18} />
             <span>Back</span>
           </Link>
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-slate-900 flex items-center justify-center">
-              <span className="text-white font-bold text-sm">L</span>
+            <div className="w-8 h-8 rounded-full bg-forest flex items-center justify-center">
+              <span className="text-heading font-bold text-sm">L</span>
             </div>
-            <span className="font-semibold text-slate-900 tracking-tight">{SITE}</span>
+            <span className="font-semibold text-heading tracking-tight">{SITE}</span>
           </Link>
         </div>
       </header>
@@ -84,15 +84,15 @@ const Terms = () => {
       {/* Main */}
       <main className="container mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-16">
         <div className="mb-10">
-          <p className="text-xs uppercase tracking-widest text-slate-500 mb-3">Legal</p>
+          <p className="text-xs uppercase tracking-widest text-muted-foreground mb-3">Legal</p>
           <h1
-            className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3 leading-tight"
-            style={{ fontFamily: "Inter, sans-serif" }}
+            className="text-3xl sm:text-4xl font-bold text-heading mb-3 leading-tight"
+           
           >
             Terms and Conditions
           </h1>
-          <p className="text-sm text-slate-500">Last updated: {LAST_UPDATED}</p>
-          <p className="mt-6 text-base leading-relaxed text-slate-700">
+          <p className="text-sm text-muted-foreground">Last updated: {LAST_UPDATED}</p>
+          <p className="mt-6 text-base leading-relaxed text-foreground">
             Welcome to {SITE}. These Terms and Conditions outline the rules and regulations for the
             use of our platform. Please read them carefully before using our services.
           </p>
@@ -101,14 +101,14 @@ const Terms = () => {
         <div className="space-y-8">
           {sections.map((s) => (
             <section key={s.title}>
-              <h2 className="text-lg sm:text-xl font-semibold text-slate-900 mb-2">{s.title}</h2>
-              <p className="text-[15px] leading-relaxed text-slate-700">{s.body}</p>
+              <h2 className="text-lg sm:text-xl font-semibold text-heading mb-2">{s.title}</h2>
+              <p className="text-[15px] leading-relaxed text-foreground">{s.body}</p>
             </section>
           ))}
         </div>
 
-        <div className="mt-12 p-5 rounded-xl bg-slate-50 border border-slate-200">
-          <p className="text-sm text-slate-600">
+        <div className="mt-12 p-5 rounded-xl bg-card/60 border border-border">
+          <p className="text-sm text-muted-foreground">
             By continuing to use {SITE}, you acknowledge that you have read, understood, and agreed
             to these Terms and Conditions.
           </p>
@@ -116,9 +116,9 @@ const Terms = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-white">
+      <footer className="border-t border-border bg-transparent">
         <div className="container mx-auto max-w-4xl px-4 sm:px-6 py-6 text-center">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} {SITE}. All rights reserved.
           </p>
         </div>

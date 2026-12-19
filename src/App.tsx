@@ -19,6 +19,7 @@ import Terms from "./pages/Terms";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
+import CineWorkspace from "./pages/CineWorkspace";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,7 @@ const App = () => (
             <Route path="/referrals" element={<ProtectedRoute><Referrals /></ProtectedRoute>} />
             <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/cine/*" element={<CineWorkspace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

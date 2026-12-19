@@ -7,7 +7,7 @@ export const STEP_MS = 1800;
 export const STEP_COUNT = 4;
 export const TOTAL_MS = STEP_MS * STEP_COUNT;
 
-const KEY = "cineanalyse.projects.v1";
+
 
 const newId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -67,37 +67,17 @@ function seed(): Project[] {
   }));
 }
 
-function load(): Project[] {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw) as Project[];
-  } catch {
-    /* fall through to seed */
-  }
-  const seeded = seed();
-  try {
-    localStorage.setItem(KEY, JSON.stringify(seeded));
-  } catch {
-    /* storage unavailable */
-  }
-  return seeded;
-}
-
+// Demo projects deliberately live in memory, not persistent browser storage.
 let projects: Project[] | null = null;
 const listeners = new Set<() => void>();
 
 function current(): Project[] {
-  if (!projects) projects = load();
+  if (!projects) projects = seed();
   return projects;
 }
 
 function commit(next: Project[]) {
   projects = next;
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {
-    /* storage full or unavailable — keep in memory */
-  }
   listeners.forEach((l) => l());
 }
 
