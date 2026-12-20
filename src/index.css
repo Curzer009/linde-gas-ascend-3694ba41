@@ -5,64 +5,64 @@
 @tailwind utilities;
 
 @layer base {
-  /* AGRILINK — cinematic "Earth & Shadow" */
+  /* AGRILINK — cinematic dark blue */
   :root {
-    --background: 150 7% 5.5%;          /* #0D0F0E */
+    --background: 222 45% 6%;          /* deep navy */
     --foreground: 44 18% 88%;           /* #E6E3DB */
     --heading: 0 0% 100%;
 
-    --card: 150 8% 8%;
+    --card: 222 36% 10%;
     --card-foreground: 44 18% 88%;
 
-    --popover: 150 8% 7%;
+    --popover: 222 38% 9%;
     --popover-foreground: 44 18% 88%;
 
-    --primary: 39 76% 57%;              /* #E5A93C */
-    --primary-foreground: 150 7% 5.5%;
+    --primary: 214 72% 60%;              /* blue accent */
+    --primary-foreground: 222 45% 6%;
 
-    --secondary: 136 28% 16%;           /* #1E3524 */
+    --secondary: 220 40% 17%;           /* navy secondary */
     --secondary-foreground: 44 18% 88%;
 
-    --muted: 150 6% 11%;
+    --muted: 222 28% 13%;
     --muted-foreground: 44 8% 62%;
 
-    --accent: 136 28% 16%;
+    --accent: 220 40% 17%;
     --accent-foreground: 44 20% 92%;
 
     --destructive: 4 72% 56%;
     --destructive-foreground: 44 18% 96%;
 
-    --border: 140 8% 15%;
-    --input: 140 8% 17%;
-    --ring: 39 76% 57%;
+    --border: 220 26% 20%;
+    --input: 220 26% 23%;
+    --ring: 214 72% 60%;
 
     --radius: 0.75rem;
 
-    --gold: 39 76% 57%;
-    --gold-dark: 34 70% 42%;
-    --gold-light: 42 85% 70%;
-    --navy: 150 7% 5.5%;
-    --navy-light: 136 28% 16%;
+    --gold: 214 72% 60%;
+    --gold-dark: 218 65% 32%;
+    --gold-light: 210 85% 74%;
+    --navy: 222 45% 6%;
+    --navy-light: 220 40% 17%;
 
-    --forest: 136 28% 16%;
+    --forest: 220 40% 17%;
     --forest-foreground: 44 30% 80%;
 
     --signal: 158 84% 52%;
     --signal-foreground: 240 9% 4%;
 
-    --gradient-gold: linear-gradient(135deg, hsl(39 76% 57%), hsl(44 88% 72%));
-    --gradient-card: linear-gradient(180deg, hsl(150 8% 9% / 0.7), hsl(150 7% 6% / 0.7));
-    --shadow-gold: 0 0 40px -10px hsl(39 76% 57% / 0.35);
+    --gradient-gold: linear-gradient(135deg, hsl(214 72% 60%), hsl(211 80% 72%));
+    --gradient-card: linear-gradient(180deg, hsl(222 36% 10% / 0.7), hsl(222 45% 6% / 0.7));
+    --shadow-gold: 0 0 40px -10px hsl(214 72% 60% / 0.35);
     --shadow-card: 0 24px 60px -20px hsl(0 0% 0% / 0.7);
 
-    --sidebar-background: 150 8% 7%;
+    --sidebar-background: 222 38% 9%;
     --sidebar-foreground: 44 18% 88%;
-    --sidebar-primary: 39 76% 57%;
-    --sidebar-primary-foreground: 150 7% 5.5%;
-    --sidebar-accent: 136 28% 16%;
+    --sidebar-primary: 214 72% 60%;
+    --sidebar-primary-foreground: 222 45% 6%;
+    --sidebar-accent: 220 40% 17%;
     --sidebar-accent-foreground: 44 18% 88%;
-    --sidebar-border: 140 8% 15%;
-    --sidebar-ring: 39 76% 57%;
+    --sidebar-border: 220 26% 20%;
+    --sidebar-ring: 214 72% 60%;
   }
 
   /* CineAnalyse workspace — scoped theme, never inherits AGRILINK colors */
@@ -104,9 +104,9 @@
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Manrope', sans-serif;
     background-image:
-      radial-gradient(ellipse 80% 60% at 50% 0%, hsl(39 76% 57% / 0.07), transparent 70%),
-      radial-gradient(ellipse 120% 80% at 50% 120%, hsl(136 28% 16% / 0.55), transparent 70%),
-      radial-gradient(ellipse at center, transparent 40%, hsl(150 7% 3% / 0.85) 100%),
+      radial-gradient(ellipse 80% 60% at 50% 0%, hsl(214 72% 60% / 0.07), transparent 70%),
+      radial-gradient(ellipse 120% 80% at 50% 120%, hsl(220 40% 17% / 0.55), transparent 70%),
+      radial-gradient(ellipse at center, transparent 40%, hsl(222 45% 3% / 0.85) 100%),
       linear-gradient(hsl(var(--background) / 0.9), hsl(var(--background) / 0.94)),
       url('/__l5e/assets-v1/5680bb82-ddb7-4d8b-a085-4af8fef73153/agrilink-bg.jpg');
     background-size: cover;
@@ -134,22 +134,22 @@
 
 @layer utilities {
   .text-gradient-gold {
-    background: linear-gradient(135deg, hsl(39 76% 57%), hsl(44 92% 74%) 60%, hsl(36 70% 50%));
+    background: linear-gradient(135deg, hsl(214 72% 60%), hsl(211 80% 74%) 60%, hsl(218 68% 48%));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
   .bg-gradient-gold {
-    background: linear-gradient(135deg, hsl(39 76% 57%), hsl(44 88% 68%));
+    background: linear-gradient(135deg, hsl(214 72% 60%), hsl(211 78% 66%));
   }
 
   .border-gold {
-    border-color: hsl(39 76% 57% / 0.3);
+    border-color: hsl(214 72% 60% / 0.3);
   }
 
   .glow-gold {
-    box-shadow: 0 0 0 1px hsl(39 76% 57% / 0.25), 0 10px 40px -10px hsl(39 76% 57% / 0.5);
+    box-shadow: 0 0 0 1px hsl(214 72% 60% / 0.25), 0 10px 40px -10px hsl(214 72% 60% / 0.5);
   }
 
   .glass {
@@ -171,7 +171,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 45%, hsl(150 7% 3% / 0.75) 100%);
+    background: radial-gradient(ellipse at center, transparent 45%, hsl(222 45% 3% / 0.75) 100%);
   }
 
   .title-card {

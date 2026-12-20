@@ -471,6 +471,10 @@ export type Database = {
           credited: boolean
         }[]
       }
+      referral_prize_expired: {
+        Args: { p_at: string; p_created_at: string }
+        Returns: boolean
+      }
       register_referral: { Args: { p_code: string }; Returns: boolean }
     }
     Enums: {

@@ -4,6 +4,7 @@ import DashboardNav from "@/components/DashboardNav";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { isReferralPrizeVisible, REFERRAL_PRIZE_LIFETIME_MS } from "@/lib/referralExpiry";
 
 interface Referral {
   id: string;
@@ -42,6 +43,17 @@ const Referrals = () => {
   const [claiming, setClaiming] = useState(false);
   const [myCodes, setMyCodes] = useState<ClaimCode[]>([]);
   const [availableBalance, setAvailableBalance] = useState(0);
+  const [now, setNow] = useState(Date.now());
+  const visibleCodes = myCodes.filter(code => isReferralPrizeVisible(code, now));
+
+  useEffect(() => {
+    const deadlines = myCodes.filter(c => !c.claimed_at)
+      .map(c => Date.parse(c.created_at) + REFERRAL_PRIZE_LIFETIME_MS)
+      .filter(deadline => deadline > Date.now());
+    if (!deadlines.length) return;
+    const timer = window.setTimeout(() => setNow(Date.now()), Math.min(...deadlines) - Date.now() + 1);
+    return () => window.clearTimeout(timer);
+  }, [myCodes, now]);
 
   const fetchData = async () => {
     if (!user) return;
@@ -170,6 +182,7 @@ const Referrals = () => {
           <p className="text-muted-foreground text-sm mb-4">
             Enter the unique claim code issued to you by an administrator. Each code works once and pays
             straight into your available balance (₵{availableBalance.toFixed(2)}), ready for withdrawal.
+            Unclaimed prizes expire and disappear 24 hours after issue.
           </p>
           <div className="flex gap-2">
             <input
@@ -187,9 +200,9 @@ const Referrals = () => {
             </button>
           </div>
 
-          {myCodes.length > 0 && (
+          {visibleCodes.length > 0 && (
             <div className="mt-5 space-y-2">
-              {myCodes.map((c) => (
+              {visibleCodes.map((c) => (
                 <div key={c.id} className="flex items-center justify-between gap-3 rounded-xl border border-gold/5 bg-background/40 px-4 py-3">
                   <div className="min-w-0">
                     <p className="font-mono text-sm text-foreground tracking-wider">{c.code}</p>
@@ -197,7 +210,7 @@ const Referrals = () => {
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-gold font-bold text-sm">₵{Number(c.amount).toFixed(2)}</p>
-                    <p className={`text-xs ${c.claimed_at ? "text-green-500" : "text-amber-500"}`}>
+                    <p className={`text-xs ${c.claimed_at ? "text-signal" : "text-primary"}`}>
                       {c.claimed_at ? "Claimed" : "Unclaimed"}
                     </p>
                   </div>
