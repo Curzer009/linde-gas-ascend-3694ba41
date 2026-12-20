@@ -23,6 +23,7 @@ export type Database = {
           id: string
           target_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           admin_id: string
@@ -50,6 +51,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details: string
@@ -78,6 +80,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -111,6 +114,7 @@ export type Database = {
           reign_days: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -152,6 +156,7 @@ export type Database = {
           user_id: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           bonus_balance?: number
@@ -195,6 +200,7 @@ export type Database = {
           note: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           assigned_to: string
@@ -232,6 +238,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -266,6 +273,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           admin_reply?: string | null
           created_at?: string
@@ -309,6 +317,7 @@ export type Database = {
           verification_data: Json | null
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -353,6 +362,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
