@@ -187,6 +187,50 @@ export type Database = {
         }
         Relationships: []
       }
+      progress_check_ins: {
+        Row: {
+          check_in_day: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          check_in_day?: string
+          user_id: string
+        }
+        Update: {
+          check_in_day?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      progress_milestones: {
+        Row: {
+          completion: number
+          created_at: string
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completion?: number
+          created_at?: string
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completion?: number
+          created_at?: string
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       referral_reward_codes: {
         Row: {
           amount: number
@@ -476,6 +520,10 @@ export type Database = {
         Returns: boolean
       }
       register_referral: { Args: { p_code: string }; Returns: boolean }
+      save_progress_check_in: {
+        Args: { p_completion: number; p_milestone_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

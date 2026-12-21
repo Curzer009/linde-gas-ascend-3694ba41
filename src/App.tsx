@@ -20,6 +20,10 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 import CineWorkspace from "./pages/CineWorkspace";
+import ProgressTracker from "./pages/ProgressTracker";
+import { DiagnosticsProvider } from "@/features/diagnostics/DiagnosticsProvider";
+import { DiagnosticsStatus } from "@/features/diagnostics/DiagnosticsStatus";
+import { GlobalErrorBoundary } from "@/features/diagnostics/GlobalErrorBoundary";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +34,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AuthProvider>
+          <DiagnosticsProvider>
+          <GlobalErrorBoundary>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
@@ -40,12 +46,18 @@ const App = () => (
             <Route path="/products" element={<ProtectedRoute><Products /></ProtectedRoute>} />
             <Route path="/wallet" element={<ProtectedRoute><Wallet /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+            <Route path="/progress" element={<ProtectedRoute><ProgressTracker /></ProtectedRoute>} />
             <Route path="/referrals" element={<ProtectedRoute><Referrals /></ProtectedRoute>} />
             <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/cine/*" element={<CineWorkspace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </GlobalErrorBoundary>
+          <footer aria-label="System health" className="flex justify-center py-3 border-t border-border/30">
+            <DiagnosticsStatus />
+          </footer>
+          </DiagnosticsProvider>
         </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>

@@ -27,6 +27,7 @@ export default {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         heading: "hsl(var(--heading))",
+      warning: "hsl(var(--warning))",
         signal: {
           DEFAULT: "hsl(var(--signal))",
           foreground: "hsl(var(--signal-foreground))",

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, ShoppingBag, Wallet, User, LogOut, Users, Shield } from "lucide-react";
+import { Menu, X, ShoppingBag, Wallet, User, LogOut, Users, Shield, Target } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -30,6 +30,7 @@ const DashboardNav = () => {
     { to: "/wallet", label: "Wallet", icon: Wallet, tour: "wallet" },
     { to: "/referrals", label: "Referrals", icon: Users, tour: "referrals" },
     { to: "/profile", label: "Profile", icon: User, tour: "profile" },
+    { to: "/progress", label: "Progress", icon: Target, tour: "progress" },
     ...(isAdmin ? [{ to: "/admin", label: "Admin", icon: Shield, tour: "admin" }] : []),
   ];
 

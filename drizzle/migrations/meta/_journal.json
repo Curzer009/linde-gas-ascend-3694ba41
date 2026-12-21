@@ -8,6 +8,13 @@
       "when": 1797726086969,
       "tag": "0000_enforce_referral_prize_expiry",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797873524071,
+      "tag": "0001_add_personal_progress_tracking",
+      "breakpoints": true
     }
   ]
 }
