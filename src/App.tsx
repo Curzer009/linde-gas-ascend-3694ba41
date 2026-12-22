@@ -20,7 +20,6 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
 import CineWorkspace from "./pages/CineWorkspace";
-import ProgressTracker from "./pages/ProgressTracker";
 import { DiagnosticsProvider } from "@/features/diagnostics/DiagnosticsProvider";
 import { DiagnosticsStatus } from "@/features/diagnostics/DiagnosticsStatus";
 import { GlobalErrorBoundary } from "@/features/diagnostics/GlobalErrorBoundary";
@@ -46,7 +45,6 @@ const App = () => (
             <Route path="/products" element={<ProtectedRoute><Products /></ProtectedRoute>} />
             <Route path="/wallet" element={<ProtectedRoute><Wallet /></ProtectedRoute>} />
             <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-            <Route path="/progress" element={<ProtectedRoute><ProgressTracker /></ProtectedRoute>} />
             <Route path="/referrals" element={<ProtectedRoute><Referrals /></ProtectedRoute>} />
             <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
             <Route path="/terms" element={<Terms />} />
