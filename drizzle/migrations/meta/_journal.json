@@ -15,6 +15,13 @@
       "when": 1797873524071,
       "tag": "0001_add_personal_progress_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797944694924,
+      "tag": "0002_add_progress_streak_summary",
+      "breakpoints": true
     }
   ]
 }

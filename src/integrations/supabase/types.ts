@@ -490,6 +490,14 @@ export type Database = {
           balance: number
         }[]
       }
+      get_progress_streak_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          checked_in_today: boolean
+          streak: number
+          today: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

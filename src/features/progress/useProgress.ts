@@ -1,21 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
-import { validCompletion, validTitle, utcDay } from './rules';
+import { validCompletion, validTitle } from './rules';
 
 export function useProgress() {
   const { user } = useAuth();
   const client = useQueryClient();
   const key = ['real-progress', user?.id];
   const query = useQuery({ queryKey: key, enabled: !!user, queryFn: async () => {
-    const earliest = new Date(); earliest.setUTCFullYear(earliest.getUTCFullYear() - 1);
     const [milestones, checkIns] = await Promise.all([
       supabase.from('progress_milestones').select('id,title,completion,created_at,updated_at').eq('user_id', user!.id).order('created_at', { ascending: false }).order('id').limit(101).abortSignal(AbortSignal.timeout(15000)),
-      supabase.from('progress_check_ins').select('check_in_day').eq('user_id', user!.id).gte('check_in_day', utcDay(earliest)).order('check_in_day', { ascending: false }).limit(367).abortSignal(AbortSignal.timeout(15000)),
+      supabase.rpc('get_progress_streak_summary').abortSignal(AbortSignal.timeout(15000)),
     ]);
     if (milestones.error || checkIns.error) throw new Error('Progress could not be loaded. Try again.');
     if (milestones.data.length > 100) throw new Error('More than 100 milestones found. Please contact support.');
-    return { milestones: milestones.data, days: checkIns.data.map(row => row.check_in_day) };
+    return { milestones: milestones.data, summary: checkIns.data[0] };
   }});
   const mutation = useMutation({ mutationFn: async (action: { kind: 'create'; title: string } | { kind: 'check'; id: string; completion: number }) => {
     if (!user) throw new Error('Sign in to save progress.');
