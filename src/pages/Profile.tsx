@@ -134,12 +134,12 @@ const Profile = () => {
               Our support team can help with account access, deposits and withdrawals.
             </p>
             <a
-              href="https://t.me/lendgassupport"
+              href="https://t.me/usersupportagent"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-gold text-primary-foreground font-bold text-sm hover:opacity-90"
             >
-              <Mail size={16} /> Contact @lendgassupport on Telegram
+              <Mail size={16} /> Need help? Connect to @usersupportagent on Telegram
             </a>
           </div>
 

@@ -106,12 +106,12 @@ const Login = () => {
 
           <div className="text-center">
             <a
-              href="https://t.me/lendgassupport"
+              href="https://t.me/usersupportagent"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-muted-foreground hover:text-gold"
             >
-              Need help? Contact @lendgassupport on Telegram
+              Need help? Connect to @usersupportagent on Telegram
             </a>
           </div>
 

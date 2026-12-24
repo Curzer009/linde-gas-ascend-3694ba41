@@ -27,12 +27,12 @@ const Footer = () => {
           <div>
             <h4 className="font-serif text-lg font-bold text-foreground mb-4">Contact Us</h4>
             <a
-              href="https://t.me/lindegassupport"
+              href="https://t.me/usersupportagent"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-gold hover:text-gold/80 transition-colors text-sm font-semibold"
             >
-              Contact us @lindegassupport on Telegram
+              Need help? Connect to @usersupportagent on Telegram
             </a>
             <p className="text-muted-foreground text-sm mt-1">Available 24/7</p>
           </div>
