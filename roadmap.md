@@ -1,4 +1,4 @@
 # Roadmap
-- [x] Remove the Progress tab, route and unused frontend tracker code.
-- [x] Preserve existing saved Cloud records and all other pages.
-- [x] Verify the removed route, remaining navigation, diagnostics and test suite.
+- [x] Diagnose the rejected sign-in without altering passwords or account security.
+- [x] Add inline sign-in recovery, safe session validation and reliable retry handling.
+- [x] Verify rejected login and recovery in the browser and run tests.

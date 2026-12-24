@@ -7,6 +7,7 @@ const Login = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [loginError, setLoginError] = useState("");
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -19,31 +20,37 @@ const Login = () => {
     }
 
     setLoading(true);
-    const { data, error } = await supabase.functions.invoke("username-login", {
-      body: { identifier, password },
-    });
-
-    if (!error && data?.session?.access_token && data?.session?.refresh_token) {
+    setLoginError("");
+    try {
+      const { data, error } = await supabase.functions.invoke("username-login", {
+        body: { identifier, password },
+      });
+      if (error || data?.error) {
+        const status = (error as { context?: { status?: number } } | null)?.context?.status;
+        setLoginError(status === 400 || status === 401 || data?.error
+          ? "Your sign-in details were not accepted. Check your username, phone number or email and password, or reset your password below."
+          : "Unable to connect to sign-in. Please check your connection and try again.");
+        return;
+      }
+      if (!data?.session?.access_token || !data?.session?.refresh_token) {
+        setLoginError("Unable to start your session. Please try again.");
+        return;
+      }
       const { error: sessionError } = await supabase.auth.setSession({
         access_token: data.session.access_token,
         refresh_token: data.session.refresh_token,
       });
       if (sessionError) {
-        setLoading(false);
-        toast({ title: "Unable to start your session", variant: "destructive" });
+        setLoginError("Unable to start your session. Please try again.");
         return;
       }
+      toast({ title: "Welcome back!" });
+      navigate("/products");
+    } catch {
+      setLoginError("Unable to connect to sign-in. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
-
-    if (error || data?.error) {
-      toast({ title: "Invalid username or password", variant: "destructive" });
-      return;
-    }
-
-    toast({ title: "Welcome back!" });
-    navigate("/products");
   };
 
   return (
@@ -57,15 +64,15 @@ const Login = () => {
 
         <form onSubmit={handleLogin} className="bg-card rounded-3xl border border-gold/10 p-8 space-y-5">
           <div>
-            <label htmlFor="login-username" className="block text-sm font-medium text-muted-foreground mb-2">Username or Phone Number</label>
+            <label htmlFor="login-username" className="block text-sm font-medium text-muted-foreground mb-2">Username, Phone Number or Email</label>
             <input
               id="login-username"
               type="text"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Enter your username or phone number"
+              placeholder="Enter your username, phone number or email"
               autoComplete="username"
-              maxLength={50}
+              maxLength={254}
               className="w-full px-4 py-3 rounded-xl bg-background border border-gold/10 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-gold/30 transition-colors"
               required
             />
@@ -85,6 +92,9 @@ const Login = () => {
               required
             />
           </div>
+
+          {loginError && <p role="alert" className="text-sm text-destructive">{loginError}</p>}
+          <div className="text-right"><Link to="/forgot-password" className="text-sm text-gold hover:underline">Forgot Password?</Link></div>
 
           <button
             type="submit"
