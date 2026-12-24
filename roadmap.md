@@ -1,4 +1,5 @@
 # Roadmap
-- [x] Diagnose the rejected sign-in without altering passwords or account security.
-- [x] Add inline sign-in recovery, safe session validation and reliable retry handling.
-- [x] Verify rejected login and recovery in the browser and run tests.
+- [ ] Replace email recovery with a public Help tab that submits grievances to Admin.
+- [ ] Add secure, unique, single-use recovery passkeys beside every member name.
+- [ ] Support passkey redemption and private delivery via @usersupportagent after ownership verification.
+- [ ] Verify delivery, admin access controls, recovery and existing login with tests and browser checks.

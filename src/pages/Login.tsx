@@ -28,7 +28,7 @@ const Login = () => {
       if (error || data?.error) {
         const status = (error as { context?: { status?: number } } | null)?.context?.status;
         setLoginError(status === 400 || status === 401 || data?.error
-          ? "Your sign-in details were not accepted. Check your username, phone number or email and password, or reset your password below."
+          ? "Your sign-in details were not accepted. Check your username, phone number or email and password, or contact the admin using Forgot Password below."
           : "Unable to connect to sign-in. Please check your connection and try again.");
         return;
       }

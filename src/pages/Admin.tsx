@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { RecoveryPasskeyButton } from "@/features/recovery/RecoveryPasskeyButton";
+import { RecoveryInbox } from "@/features/recovery/RecoveryInbox";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
@@ -69,57 +71,6 @@ interface SupportTicket {
   created_at: string;
   replied_at: string | null;
 }
-
-const PasswordResetTool = ({ members, toast, adminId }: { members: Profile[]; toast: any; adminId?: string }) => {
-  const [selectedUserId, setSelectedUserId] = useState("");
-  const [sending, setSending] = useState(false);
-
-  const send = async () => {
-    if (!selectedUserId) {
-      toast({ title: "Select a user", variant: "destructive" });
-      return;
-    }
-    const target = members.find((m) => m.user_id === selectedUserId);
-    if (!target) return;
-    const email = `${target.username.toLowerCase().replace(/[^a-z0-9]/g, "")}@lindegas.app`;
-    setSending(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    if (!error && adminId) {
-      await supabase.from("admin_audit_log").insert({
-        admin_id: adminId,
-        action: "send_password_reset",
-        target_user_id: selectedUserId,
-        details: { username: target.username },
-      });
-    }
-    setSending(false);
-    if (error) {
-      toast({ title: "Failed", description: error.message, variant: "destructive" });
-    } else {
-      toast({ title: `Reset link sent for @${target.username}` });
-    }
-  };
-
-  return (
-    <div className="flex gap-2">
-      <select
-        value={selectedUserId}
-        onChange={(e) => setSelectedUserId(e.target.value)}
-        className="flex-1 px-3 py-2 rounded-lg bg-background border border-gold/10 text-sm text-foreground focus:outline-none focus:border-gold/30"
-      >
-        <option value="">Select user...</option>
-        {members.map((m) => (
-          <option key={m.user_id} value={m.user_id}>@{m.username} — {m.full_name}</option>
-        ))}
-      </select>
-      <Button onClick={send} disabled={sending || !selectedUserId} className="bg-gradient-gold text-primary-foreground hover:opacity-90">
-        <Mail size={14} className="mr-1.5" /> {sending ? "Sending..." : "Send Reset"}
-      </Button>
-    </div>
-  );
-};
 
 const Admin = () => {
   const { signOut, user } = useAuth();
@@ -543,13 +494,10 @@ const Admin = () => {
               <AlertTriangle size={16} className="text-gold mt-0.5 shrink-0" />
               <p className="text-xs text-muted-foreground">
                 Passwords are stored as one-way hashes and cannot be viewed by anyone — including admins.
-                To help a user regain access, send them a one-time reset link below.
+                To help a user regain access, verify ownership privately through @usersupportagent, then generate a single-use recovery passkey beside their name in Members.
               </p>
             </div>
-            <div>
-              <label className="text-xs text-muted-foreground mb-2 block">Send password reset link to user</label>
-              <PasswordResetTool members={members} toast={toast} adminId={user?.id} />
-            </div>
+            <p className="text-xs text-muted-foreground">Grievances from Forgot Password appear in Support → Account Recovery Requests. Share passkeys only in private Telegram conversations after verification.</p>
           </CardContent>
         </Card>
 
@@ -710,6 +658,7 @@ const Admin = () => {
                 <div className="mb-4 rounded-xl border border-gold/10 bg-background/50 p-3 text-xs text-muted-foreground space-y-1">
                   <p className="font-semibold text-foreground">What each action does to the member's account</p>
                   <p><span className="text-gold font-semibold">Credit</span> — adds money to their bonus (recharge) or available (withdrawable) wallet.</p>
+                  <p><span className="text-primary font-semibold">Recovery Passkey</span> — issues a single-use account recovery key after private ownership verification; expires in 24 hours.</p>
                   <p><span className="text-gold font-semibold">Prize Code</span> — issues a one-time referral claim code that pays into their available wallet.</p>
                   <p><span className="text-gold font-semibold">Edit</span> — changes their name, username or available balance directly.</p>
                   <p><span className="text-gold font-semibold">Suspend</span> — blocks withdrawals and product purchases; balances stay untouched.</p>
@@ -731,7 +680,7 @@ const Admin = () => {
                   <TableBody>
                     {filteredMembers.map((m) => (
                       <TableRow key={m.id} className="border-gold/5">
-                        <TableCell className="font-medium text-foreground">{m.full_name}</TableCell>
+                        <TableCell className="font-medium text-foreground"><div className="flex flex-wrap items-center gap-2"><span>{m.full_name}</span><RecoveryPasskeyButton userId={m.user_id} username={m.username} /></div></TableCell>
                         <TableCell className="text-muted-foreground">{m.username}</TableCell>
                         <TableCell className="text-gold font-semibold">₵{Number(m.balance).toFixed(2)}</TableCell>
                         <TableCell className="text-gold font-semibold">₵{Number(m.bonus_balance || 0).toFixed(2)}</TableCell>
@@ -999,6 +948,7 @@ const Admin = () => {
 
           {/* SUPPORT TAB */}
           <TabsContent value="support">
+            <RecoveryInbox />
             <Card className="border-gold/10 bg-card">
               <CardHeader>
                 <CardTitle className="text-foreground">Support Tickets ({tickets.length})</CardTitle>

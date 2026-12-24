@@ -14,6 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_recovery_passkeys: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          issued_by: string
+          key_hash: string
+          revoked_at: string | null
+          used_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          issued_by: string
+          key_hash: string
+          revoked_at?: string | null
+          used_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          issued_by?: string
+          key_hash?: string
+          revoked_at?: string | null
+          used_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      account_recovery_requests: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          status: string
+          telegram_handle: string | null
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          status?: string
+          telegram_handle?: string | null
+          username: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          status?: string
+          telegram_handle?: string | null
+          username?: string
+        }
+        Relationships: []
+      }
       admin_audit_log: {
         Row: {
           action: string
@@ -459,6 +521,13 @@ export type Database = {
           bonus_balance: number
         }[]
       }
+      admin_generate_recovery_passkey: {
+        Args: { p_user_id: string }
+        Returns: {
+          expires_at: string
+          passkey: string
+        }[]
+      }
       admin_reject_deposit: {
         Args: {
           p_admin_id: string
@@ -489,6 +558,10 @@ export type Database = {
           amount: number
           balance: number
         }[]
+      }
+      consume_recovery_passkey: {
+        Args: { p_key_hash: string }
+        Returns: string
       }
       get_progress_streak_summary: {
         Args: Record<PropertyKey, never>
