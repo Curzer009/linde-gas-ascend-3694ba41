@@ -29,6 +29,13 @@
       "when": 1798073929726,
       "tag": "0003_admin_assisted_account_recovery",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798157877688,
+      "tag": "0004_restrict_recovery_table_privileges",
+      "breakpoints": true
     }
   ]
 }
