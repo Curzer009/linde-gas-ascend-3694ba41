@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 @layer base {
-  /* AGRILINK — cinematic dark blue */
+  /* AgriLink — cinematic dark blue */
   :root {
     --background: 222 45% 6%;          /* deep navy */
     --foreground: 44 18% 88%;           /* #E6E3DB */
@@ -67,7 +67,7 @@
     --sidebar-ring: 214 72% 60%;
   }
 
-  /* CineAnalyse workspace — scoped theme, never inherits AGRILINK colors */
+  /* CineAnalyse workspace — scoped theme, never inherits AgriLink colors */
   .cine {
     --background: 240 9% 4%;            /* #0A0A0C */
     --foreground: 240 6% 92%;
@@ -262,7 +262,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- AGRILINK global cinematic polish (unlayered so it wins over utilities) ---------- */
+/* ---------- AgriLink global cinematic polish (unlayered so it wins over utilities) ---------- */
 
 /* Glass cards: every card surface becomes a blurred dark overlay with a hairline border */
 :where(.bg-card, [class*="bg-card/"]) {

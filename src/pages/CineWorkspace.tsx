@@ -42,7 +42,7 @@ const CineWorkspace = () => {
   const b = project?.breakdown;
   return <CineLayout>
     <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
-      <Link to={path ? "/cine" : "/"} className="flex items-center gap-2 text-xs text-muted-foreground"><ArrowLeft size={13} />{path ? "Project hub" : "Back to AGRILINK"}</Link>
+      <Link to={path ? "/cine" : "/"} className="flex items-center gap-2 text-xs text-muted-foreground"><ArrowLeft size={13} />{path ? "Project hub" : "Back to AgriLink"}</Link>
       <span className="font-mono text-[10px] tracking-widest text-primary">DEMO WORKSPACE · SIMULATED ANALYSIS</span>
     </div>
     {!path ? <>

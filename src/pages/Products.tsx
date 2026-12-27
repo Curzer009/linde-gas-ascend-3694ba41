@@ -1,15 +1,21 @@
-import ProductsSection from "@/components/ProductsSection";
-import ReturnsTable from "@/components/ReturnsTable";
+import Navbar from "@/components/Navbar";
 import DashboardNav from "@/components/DashboardNav";
+import ProductsSection from "@/components/ProductsSection";
+import PricingBreakdown from "@/components/PricingBreakdown";
+import Footer from "@/components/Footer";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Products = () => {
+  const { user } = useAuth();
+
   return (
     <div className="min-h-screen bg-transparent">
-      <DashboardNav />
+      {user ? <DashboardNav /> : <Navbar />}
       <div className="pt-20">
         <ProductsSection />
-        <ReturnsTable />
+        <PricingBreakdown />
       </div>
+      {!user && <Footer />}
     </div>
   );
 };

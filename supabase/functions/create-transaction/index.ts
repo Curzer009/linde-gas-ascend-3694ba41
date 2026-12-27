@@ -68,13 +68,40 @@ Deno.serve(async (req) => {
       );
     }
 
+    // Keep this list in sync with src/data/catalog.ts. Orders are priced here so a
+    // client cannot choose its own amount for a product.
+    const PRODUCT_PRICES: Record<string, number> = {
+      "NPK 15-15-15 Fertilizer": 520,
+      "Organic Compost": 230,
+      "LPG Farm Gas Refill": 240,
+      "Oxygen Cylinder Refill": 380,
+      "Solar Pump Converter Kit": 1650,
+    };
+
+    if (type === "purchase") {
+      const productName = String(notes ?? "").trim();
+      const price = PRODUCT_PRICES[productName];
+      if (!price) {
+        return new Response(JSON.stringify({ error: "Unknown product" }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      if (Math.round(parsedAmount * 100) !== Math.round(price * 100)) {
+        return new Response(
+          JSON.stringify({ error: `Amount does not match the current price of ${productName}` }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+    }
+
     const supabaseAdmin = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // Withdrawals come strictly from the available (withdrawable) balance.
-    // Purchases come strictly from the bonus balance.
+    // Withdrawals come strictly from the available (withdrawable) cash balance.
+    // Purchases come strictly from the shopping (bonus_balance) balance.
     if (type === "withdrawal" || type === "purchase") {
       const { data: profile } = await supabaseAdmin
         .from("profiles")
@@ -126,7 +153,7 @@ Deno.serve(async (req) => {
       if (type === "purchase") {
         if (Number(profile.bonus_balance) < parsedAmount) {
           return new Response(
-            JSON.stringify({ error: "Insufficient bonus balance. Please recharge your bonus wallet." }),
+            JSON.stringify({ error: "Insufficient shopping balance. Please add funds to your wallet." }),
             { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
         }
