@@ -24,33 +24,16 @@ export interface CatalogProduct {
   fit?: "cover" | "contain";
 }
 
+/** Ordered from the ₵120 entry price upwards. */
 export const catalog: CatalogProduct[] = [
-  {
-    id: "npk-15-15-15",
-    name: "NPK 15-15-15 Fertilizer",
-    unit: "50 kg bag",
-    price: 520,
-    producerShare: 440,
-    handling: 30,
-    platformFee: 50,
-    summary: "Granular compound fertilizer for maize, rice, vegetables and tree crops.",
-    specs: [
-      "15% nitrogen · 15% phosphorus · 15% potassium",
-      "Free-flowing granules for basal and top dressing",
-      "Sealed 50 kg bag with batch and weight label",
-      "Store cool and dry, off the floor",
-    ],
-    delivery: "Accra 1–2 working days · other regions 2–5 working days",
-    image: npkCompoundsImg,
-  },
   {
     id: "organic-compost",
     name: "Organic Compost",
     unit: "50 kg bag",
-    price: 230,
-    producerShare: 185,
-    handling: 20,
-    platformFee: 25,
+    price: 120,
+    producerShare: 96,
+    handling: 14,
+    platformFee: 10,
     summary: "Matured compost from crop residues and livestock manure for building soil fertility.",
     specs: [
       "Fully matured, crumbly, low weed-seed compost",
@@ -65,10 +48,10 @@ export const catalog: CatalogProduct[] = [
     id: "lpg-refill",
     name: "LPG Farm Gas Refill",
     unit: "12.5 kg cylinder refill",
-    price: 240,
-    producerShare: 200,
-    handling: 25,
-    platformFee: 15,
+    price: 180,
+    producerShare: 148,
+    handling: 22,
+    platformFee: 10,
     summary: "Cooking and brooding gas, refilled at a certified filling plant.",
     specs: [
       "12.5 kg refill with tamper seal and weight slip",
@@ -81,13 +64,31 @@ export const catalog: CatalogProduct[] = [
     fit: "contain",
   },
   {
+    id: "npk-15-15-15",
+    name: "NPK 15-15-15 Fertilizer",
+    unit: "50 kg bag",
+    price: 260,
+    producerShare: 215,
+    handling: 30,
+    platformFee: 15,
+    summary: "Granular compound fertilizer for maize, rice, vegetables and tree crops.",
+    specs: [
+      "15% nitrogen · 15% phosphorus · 15% potassium",
+      "Free-flowing granules for basal and top dressing",
+      "Sealed 50 kg bag with batch and weight label",
+      "Store cool and dry, off the floor",
+    ],
+    delivery: "Accra 1–2 working days · other regions 2–5 working days",
+    image: npkCompoundsImg,
+  },
+  {
     id: "oxygen-refill",
     name: "Oxygen Cylinder Refill",
     unit: "40 L cylinder refill",
-    price: 380,
-    producerShare: 320,
-    handling: 40,
-    platformFee: 20,
+    price: 340,
+    producerShare: 286,
+    handling: 36,
+    platformFee: 18,
     summary: "Compressed oxygen refill for fish transport, hatcheries and livestock care.",
     specs: [
       "40 L high-pressure refill, pressure-tested and sealed",
@@ -103,10 +104,10 @@ export const catalog: CatalogProduct[] = [
     id: "solar-pump-kit",
     name: "Solar Pump Converter Kit",
     unit: "1.5 kW kit",
-    price: 1650,
-    producerShare: 1430,
-    handling: 120,
-    platformFee: 100,
+    price: 1150,
+    producerShare: 1000,
+    handling: 100,
+    platformFee: 50,
     summary: "Solar controller and converter kit for borehole and surface irrigation pumps.",
     specs: [
       "1.5 kW controller with built-in DC–AC converter",
@@ -123,3 +124,5 @@ export const cedis = (value: number) => `₵${value.toLocaleString("en-US")}`;
 
 export const producerSharePercent = (product: CatalogProduct) =>
   Math.round((product.producerShare / product.price) * 100);
+
+export const entryPrice = Math.min(...catalog.map((product) => product.price));
