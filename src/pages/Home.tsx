@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import HowItWorks from "@/components/HowItWorks";
-import ReviewsSection from "@/components/ReviewsSection";
+import PricingPromise from "@/components/PricingPromise";
 import Footer from "@/components/Footer";
 
 const Home = () => {
@@ -10,7 +10,7 @@ const Home = () => {
       <Navbar />
       <HeroSection />
       <HowItWorks />
-      <ReviewsSection />
+      <PricingPromise />
       <Footer />
     </div>
   );
