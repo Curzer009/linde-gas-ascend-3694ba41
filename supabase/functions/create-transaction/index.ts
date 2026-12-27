@@ -71,11 +71,11 @@ Deno.serve(async (req) => {
     // Keep this list in sync with src/data/catalog.ts. Orders are priced here so a
     // client cannot choose its own amount for a product.
     const PRODUCT_PRICES: Record<string, number> = {
-      "NPK 15-15-15 Fertilizer": 520,
-      "Organic Compost": 230,
-      "LPG Farm Gas Refill": 240,
-      "Oxygen Cylinder Refill": 380,
-      "Solar Pump Converter Kit": 1650,
+      "Organic Compost": 120,
+      "LPG Farm Gas Refill": 180,
+      "NPK 15-15-15 Fertilizer": 260,
+      "Oxygen Cylinder Refill": 340,
+      "Solar Pump Converter Kit": 1150,
     };
 
     if (type === "purchase") {

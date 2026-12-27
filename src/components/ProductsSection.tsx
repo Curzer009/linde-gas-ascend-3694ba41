@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { catalog, cedis, producerSharePercent, type CatalogProduct } from "@/data/catalog";
+import { catalog, cedis, entryPrice, producerSharePercent, type CatalogProduct } from "@/data/catalog";
 
 interface ProductCardProps {
   product: CatalogProduct;
@@ -182,8 +182,9 @@ const ProductsSection = () => {
             Inputs priced <span className="text-gradient-gold">in the open</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed text-pretty">
-            Five supply lines for farms, agro-processors and households. Every price shows what the producer receives,
-            what delivery costs and what AgriLink keeps.
+            Five supply lines for farms, agro-processors and households,{" "}
+            <span className="text-foreground font-semibold">starting from {cedis(entryPrice)}</span>. Every price shows
+            what the producer receives, what delivery costs and what AgriLink keeps.
           </p>
           {user && (
             <p className="text-foreground mt-5 text-sm">
