@@ -19,13 +19,13 @@ const sections = [
   },
   {
     icon: HandCoins,
-    title: "Producers keep the larger share",
-    text: "Producers receive 80–87% of the listed price of every item, paid before an order is dispatched. Traditional distribution passes goods through two or three intermediaries; buying direct leaves more with the people who make the product.",
+    title: "Direct from Ghanaian producers",
+    text: "We source from Ghanaian fertilizer blenders, composting operations, certified gas filling plants and solar equipment importers, so goods move from the people who make them to the people who use them with fewer stops in between.",
   },
   {
     icon: ReceiptText,
     title: "Pricing in the open",
-    text: "Every product page shows the producer's share, delivery and handling, and AgriLink's fee in cedis. The buyer's price is set at the normal market rate for the same goods, so nothing is hidden in a delivery line.",
+    text: "Every product has one listed price in Ghana cedis, starting from ₵120, and delivery and handling are included. The price on the product card is the amount charged to your wallet.",
   },
   {
     icon: Truck,
@@ -40,7 +40,7 @@ const sections = [
   {
     icon: Leaf,
     title: "Where goods come from",
-    text: "We source from Ghanaian fertilizer blenders, composting operations, certified gas filling plants and solar equipment importers. Producers are paid per unit before dispatch, so they are not financing the sale or waiting on buyer repayments.",
+    text: "Fertilizer blenders, composting operations, certified gas filling plants and solar equipment importers across Ghana. Every unit is checked, weighed and sealed before it is dispatched to you.",
   },
   {
     icon: Scale,
@@ -55,7 +55,7 @@ const sections = [
 ];
 
 const facts = [
-  { value: "80–87%", label: "of each sale paid to producers" },
+  { value: "₵120", label: "starting price for farm inputs" },
   { value: "5", label: "supply lines in stock" },
   { value: "2–5 days", label: "delivery across Ghana" },
   { value: "48 hrs", label: "to report a quality issue" },
@@ -75,9 +75,8 @@ const About = () => {
             Why <span className="text-gradient-gold">AgriLink</span>
           </h1>
           <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mx-auto text-pretty">
-            AgriLink is a direct farm-supply storefront built for Ghana. We buy inputs and agro equipment straight from
-            producers and deliver them to the people who use them — so producers earn a stronger margin on every unit
-            and buyers pay a normal market price instead of a chain of markups.
+            AgriLink is a farm-supply storefront built for Ghana. We bring inputs and agro equipment from Ghanaian
+            producers to the people who use them — with one clear price on every item, delivered across the country.
           </p>
         </div>
       </section>

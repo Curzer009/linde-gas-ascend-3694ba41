@@ -8,14 +8,8 @@ export interface CatalogProduct {
   id: string;
   name: string;
   unit: string;
-  /** Consumer price in cedis; always equals producerShare + handling + platformFee. */
+  /** Listed price in Ghana cedis. */
   price: number;
-  /** Paid to the producer before an order is dispatched. */
-  producerShare: number;
-  /** Packaging, transport and storage. */
-  handling: number;
-  /** AgriLink service fee. */
-  platformFee: number;
   summary: string;
   specs: string[];
   delivery: string;
@@ -31,9 +25,6 @@ export const catalog: CatalogProduct[] = [
     name: "Organic Compost",
     unit: "50 kg bag",
     price: 120,
-    producerShare: 96,
-    handling: 14,
-    platformFee: 10,
     summary: "Matured compost from crop residues and livestock manure for building soil fertility.",
     specs: [
       "Fully matured, crumbly, low weed-seed compost",
@@ -49,9 +40,6 @@ export const catalog: CatalogProduct[] = [
     name: "LPG Farm Gas Refill",
     unit: "12.5 kg cylinder refill",
     price: 180,
-    producerShare: 148,
-    handling: 22,
-    platformFee: 10,
     summary: "Cooking and brooding gas, refilled at a certified filling plant.",
     specs: [
       "12.5 kg refill with tamper seal and weight slip",
@@ -68,9 +56,6 @@ export const catalog: CatalogProduct[] = [
     name: "NPK 15-15-15 Fertilizer",
     unit: "50 kg bag",
     price: 260,
-    producerShare: 215,
-    handling: 30,
-    platformFee: 15,
     summary: "Granular compound fertilizer for maize, rice, vegetables and tree crops.",
     specs: [
       "15% nitrogen · 15% phosphorus · 15% potassium",
@@ -86,9 +71,6 @@ export const catalog: CatalogProduct[] = [
     name: "Oxygen Cylinder Refill",
     unit: "40 L cylinder refill",
     price: 340,
-    producerShare: 286,
-    handling: 36,
-    platformFee: 18,
     summary: "Compressed oxygen refill for fish transport, hatcheries and livestock care.",
     specs: [
       "40 L high-pressure refill, pressure-tested and sealed",
@@ -105,9 +87,6 @@ export const catalog: CatalogProduct[] = [
     name: "Solar Pump Converter Kit",
     unit: "1.5 kW kit",
     price: 1150,
-    producerShare: 1000,
-    handling: 100,
-    platformFee: 50,
     summary: "Solar controller and converter kit for borehole and surface irrigation pumps.",
     specs: [
       "1.5 kW controller with built-in DC–AC converter",
@@ -121,8 +100,5 @@ export const catalog: CatalogProduct[] = [
 ];
 
 export const cedis = (value: number) => `₵${value.toLocaleString("en-US")}`;
-
-export const producerSharePercent = (product: CatalogProduct) =>
-  Math.round((product.producerShare / product.price) * 100);
 
 export const entryPrice = Math.min(...catalog.map((product) => product.price));

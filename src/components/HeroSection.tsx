@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import heroImg from "@/assets/hero-agrilink.png";
-import { ArrowDown, HandCoins, Truck, Wallet } from "lucide-react";
+import { ArrowDown, ShoppingBasket, Truck, Wallet } from "lucide-react";
 
 const highlights = [
-  { icon: HandCoins, label: "80–87%", desc: "of each sale paid to producers" },
+  { icon: ShoppingBasket, label: "From ₵120", desc: "farm inputs & agro supplies" },
   { icon: Truck, label: "2–5 days", desc: "delivery across Ghana" },
   { icon: Wallet, label: "MoMo & card", desc: "pay from your AgriLink wallet" },
 ];
@@ -36,9 +36,9 @@ const HeroSection = () => {
           </h1>
 
           <p className="animate-fade-up-delay-2 text-lg md:text-xl text-foreground/80 max-w-xl mb-10 leading-relaxed text-pretty">
-            AgriLink buys fertilizer, compost, gas refills and solar pump kits straight from Ghanaian producers and
-            delivers them to your farm or home. Producers keep <span className="text-gold font-semibold">80–87%</span>{" "}
-            of every sale — you pay the normal market price.
+            AgriLink brings fertilizer, compost, gas refills, oxygen refills and solar pump kits from Ghanaian
+            producers to your farm or home — with <span className="text-gold font-semibold">one clear price</span> on
+            every item.
           </p>
 
           <div className="animate-fade-up-delay-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-14">

@@ -23,7 +23,7 @@ const sections = [
   },
   {
     title: "5. Prices, Payment & Wallet",
-    body: `All prices are listed in Ghana cedis and include delivery and handling. Each product page shows the producer's share, delivery and handling, and the ${SITE} fee. Payment is made from your wallet after a top-up by Mobile Money or card; any payment processing charge is displayed before you confirm the top-up. Wallet top-ups are store credit for buying goods and are not deposits for investment.`,
+    body: `All prices are listed in Ghana cedis, starting from ₵120, and include delivery and handling. The price shown on each product card is the amount charged to your wallet. Payment is made from your wallet after a top-up by Mobile Money or card; any payment processing charge is displayed before you confirm the top-up. Wallet top-ups are store credit for buying goods and are not deposits for investment.`,
   },
   {
     title: "6. Orders & Delivery",
