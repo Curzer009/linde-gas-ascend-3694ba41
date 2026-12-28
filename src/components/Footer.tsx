@@ -29,8 +29,8 @@ const Footer = () => {
               <span className="font-serif text-xl font-bold text-gradient-gold">AgriLink</span>
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              AgriLink is a Ghanaian farm-supply storefront. We connect producers directly with farms and households —
-              producers keep 80–87% of every sale, and buyers pay a normal market price.
+              AgriLink is a Ghanaian farm-supply storefront. We bring farm inputs and agro supplies from Ghanaian
+              producers to farms and households, with one clear price on every item.
             </p>
           </div>
 

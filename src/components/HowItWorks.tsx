@@ -4,7 +4,7 @@ const steps = [
   {
     icon: ShoppingBasket,
     title: "Browse the catalogue",
-    desc: "Pick from fertilizer, compost, LPG refills, oxygen refills and solar pump kits. Each listing shows the unit, the producer's share and the delivery window.",
+    desc: "Pick from fertilizer, compost, LPG refills, oxygen refills and solar pump kits. Each listing shows the unit, the price and the delivery window.",
   },
   {
     icon: Wallet,
@@ -35,8 +35,7 @@ const HowItWorks = () => {
             How It <span className="text-gradient-gold">Works</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto leading-relaxed text-pretty">
-            From producer to your gate in four steps. Every price, producer share and delivery window is shown before
-            you order.
+            From producer to your gate in four steps. Every price and delivery window is shown before you order.
           </p>
         </div>
 

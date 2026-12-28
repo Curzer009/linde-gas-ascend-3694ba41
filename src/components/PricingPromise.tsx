@@ -1,15 +1,15 @@
-import { HandCoins, Sprout, Truck, ChevronDown } from "lucide-react";
+import { ShoppingBasket, Sprout, Truck, ChevronDown } from "lucide-react";
 
 const pillars = [
   {
-    icon: HandCoins,
-    title: "80–87% goes to producers",
-    body: "Every listing shows the producer's share in cedis. That share is paid before an order is dispatched, with no chain of middlemen between the farm and your gate.",
+    icon: ShoppingBasket,
+    title: "Prices from ₵120",
+    body: "Every product carries one clear price in Ghana cedis, starting from ₵120. What you see on the product card is what is charged to your wallet.",
   },
   {
     icon: Sprout,
-    title: "Normal market prices",
-    body: "Buyers pay the going rate for the same goods. Because we buy direct, producers earn a stronger margin without charging you more than the market.",
+    title: "Direct from Ghanaian producers",
+    body: "We buy straight from Ghanaian producers, so there is no chain of intermediaries marking up the goods between the farm and your gate.",
   },
   {
     icon: Truck,
@@ -46,11 +46,11 @@ const PricingPromise = () => {
             Pricing &amp; Buyer Protection
           </span>
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4 text-balance">
-            Producers earn more. You pay the <span className="text-gradient-gold">normal price.</span>
+            Straight prices. <span className="text-gradient-gold">Real goods.</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed text-pretty">
-            AgriLink buys straight from producers and delivers to you, so there is no chain of intermediaries marking up the price.
-            Producers keep 80–87% of every sale while you pay a standard market price for the same goods.
+            Five farm supply lines starting from ₵120, delivered across Ghana. No memberships, no hidden charges — and
+            no investment products.
           </p>
         </div>
 

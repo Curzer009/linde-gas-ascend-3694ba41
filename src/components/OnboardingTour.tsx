@@ -19,7 +19,7 @@ const STEPS: Step[] = [
   {
     target: "products",
     title: "Products",
-    body: "Browse the catalogue and place an order using your shopping balance. Each listing shows the full price breakdown.",
+    body: "Browse the catalogue and place an order using your shopping balance. Each listing shows one clear price.",
     icon: ShoppingBag,
   },
   {

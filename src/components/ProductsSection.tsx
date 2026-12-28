@@ -4,7 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
-import { catalog, cedis, entryPrice, producerSharePercent, type CatalogProduct } from "@/data/catalog";
+import { catalog, cedis, entryPrice, type CatalogProduct } from "@/data/catalog";
 
 interface ProductCardProps {
   product: CatalogProduct;
@@ -94,26 +94,7 @@ const ProductCard = ({ product, balance, onPurchased }: ProductCardProps) => {
             </div>
             <p className="text-xs text-right text-muted-foreground leading-relaxed">
               per {product.unit}
-              <br />
-              <span className="text-foreground/80 font-semibold">
-                {producerSharePercent(product)}% to producer
-              </span>
             </p>
-          </div>
-
-          <div className="bg-background/50 rounded-2xl p-4 mb-4 space-y-2 border border-gold/5 text-xs">
-            <div className="flex justify-between gap-3">
-              <span className="text-muted-foreground">Producer receives</span>
-              <span className="text-foreground font-semibold">{cedis(product.producerShare)}</span>
-            </div>
-            <div className="flex justify-between gap-3">
-              <span className="text-muted-foreground">Delivery &amp; handling</span>
-              <span className="text-foreground font-semibold">{cedis(product.handling)}</span>
-            </div>
-            <div className="flex justify-between gap-3">
-              <span className="text-muted-foreground">AgriLink fee</span>
-              <span className="text-foreground font-semibold">{cedis(product.platformFee)}</span>
-            </div>
           </div>
 
           <p className="flex items-start gap-2 text-xs text-muted-foreground leading-relaxed mb-5">
@@ -179,12 +160,12 @@ const ProductsSection = () => {
             Shop Farm Supplies
           </span>
           <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-4 text-balance">
-            Inputs priced <span className="text-gradient-gold">in the open</span>
+            Farm inputs, <span className="text-gradient-gold">plainly priced</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed text-pretty">
             Five supply lines for farms, agro-processors and households,{" "}
-            <span className="text-foreground font-semibold">starting from {cedis(entryPrice)}</span>. Every price shows
-            what the producer receives, what delivery costs and what AgriLink keeps.
+            <span className="text-foreground font-semibold">starting from {cedis(entryPrice)}</span>. One clear price
+            per item — the amount on the button is the amount charged to your wallet.
           </p>
           {user && (
             <p className="text-foreground mt-5 text-sm">
