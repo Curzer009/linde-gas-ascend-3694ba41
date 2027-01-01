@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { Sparkles, ShoppingBag, Wallet, User, CheckCircle2, X } from "lucide-react";
+import { Sparkles, ShoppingBag, Wallet, Users, User, CheckCircle2, X } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 
 type Step = {
@@ -12,31 +12,37 @@ type Step = {
 
 const STEPS: Step[] = [
   {
-    title: "Welcome to AgriLink",
+    title: "Welcome to AGRILINK",
     body: "Let's take a quick tour so you know exactly where everything is. It only takes a few seconds.",
     icon: Sparkles,
   },
   {
     target: "products",
     title: "Products",
-    body: "Browse the catalogue and place an order using your shopping balance. Each listing shows one clear price.",
+    body: "Browse our premium products and buy one using your bonus balance to start earning daily income.",
     icon: ShoppingBag,
   },
   {
     target: "wallet",
     title: "Wallet",
-    body: "Add funds, review your order payments, and withdraw any cash balance from refunds or credits.",
+    body: "Recharge your account, request a withdrawal, and review every deposit and payout in your history.",
     icon: Wallet,
+  },
+  {
+    target: "referrals",
+    title: "Referrals",
+    body: "Share your invite link. When a friend joins and buys a product, you receive a reward code to claim.",
+    icon: Users,
   },
   {
     target: "profile",
     title: "Profile",
-    body: "Keep your contact details current and reach support any time you need a hand.",
+    body: "Update your details and reach support any time you need a hand.",
     icon: User,
   },
   {
     title: "You're all set",
-    body: "That's everything. Add funds to your wallet, choose a product, and we'll deliver it to your door.",
+    body: "That's everything. Recharge your wallet, pick a product, and start earning today.",
     icon: CheckCircle2,
   },
 ];
@@ -59,10 +65,7 @@ const OnboardingTour = () => {
   const step = STEPS[index];
 
   const measure = useCallback(() => {
-    if (!step?.target) {
-      setRect(null);
-      return;
-    }
+    if (!step?.target) { setRect(null); return; }
     const el = document.querySelector<HTMLElement>(`[data-tour="${step.target}"]`);
     setRect(el ? el.getBoundingClientRect() : null);
   }, [step]);

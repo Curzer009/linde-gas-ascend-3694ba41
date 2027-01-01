@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { purchasePriceError } from "./productPrices.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -68,30 +69,13 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Keep this list in sync with src/data/catalog.ts. Orders are priced here so a
-    // client cannot choose its own amount for a product.
-    const PRODUCT_PRICES: Record<string, number> = {
-      "Organic Compost": 120,
-      "LPG Farm Gas Refill": 180,
-      "NPK 15-15-15 Fertilizer": 260,
-      "Oxygen Cylinder Refill": 340,
-      "Solar Pump Converter Kit": 1150,
-    };
-
     if (type === "purchase") {
-      const productName = String(notes ?? "").trim();
-      const price = PRODUCT_PRICES[productName];
-      if (!price) {
-        return new Response(JSON.stringify({ error: "Unknown product" }), {
+      const priceError = purchasePriceError(notes, parsedAmount);
+      if (priceError) {
+        return new Response(JSON.stringify({ error: priceError }), {
           status: 400,
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
-      }
-      if (Math.round(parsedAmount * 100) !== Math.round(price * 100)) {
-        return new Response(
-          JSON.stringify({ error: `Amount does not match the current price of ${productName}` }),
-          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
       }
     }
 
@@ -100,8 +84,8 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // Withdrawals come strictly from the available (withdrawable) cash balance.
-    // Purchases come strictly from the shopping (bonus_balance) balance.
+    // Withdrawals come strictly from the available (withdrawable) balance.
+    // Purchases come strictly from the bonus balance.
     if (type === "withdrawal" || type === "purchase") {
       const { data: profile } = await supabaseAdmin
         .from("profiles")
@@ -153,7 +137,7 @@ Deno.serve(async (req) => {
       if (type === "purchase") {
         if (Number(profile.bonus_balance) < parsedAmount) {
           return new Response(
-            JSON.stringify({ error: "Insufficient shopping balance. Please add funds to your wallet." }),
+            JSON.stringify({ error: "Insufficient bonus balance. Please recharge your bonus wallet." }),
             { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
         }

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { User, Mail, Calendar, Wallet, ShoppingBag } from "lucide-react";
+import { User, Mail, Calendar, Phone, Save } from "lucide-react";
 import DashboardNav from "@/components/DashboardNav";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
@@ -112,16 +112,16 @@ const Profile = () => {
             </div>
             <div className="h-px bg-gold/10" />
             <div className="flex items-center gap-4">
-              <Wallet className="text-gold shrink-0" size={20} />
+              <div className="text-gold text-sm">💰</div>
               <div>
-                <p className="text-muted-foreground text-xs">Cash Balance · withdrawable</p>
+                <p className="text-muted-foreground text-xs">Available Balance</p>
                 <p className="text-gold font-bold text-lg">₵{Number(profile?.balance || 0).toFixed(2)}</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <ShoppingBag className="text-gold shrink-0" size={20} />
+              <div className="text-gold text-sm">🎁</div>
               <div>
-                <p className="text-muted-foreground text-xs">Shopping Balance · used for orders</p>
+                <p className="text-muted-foreground text-xs">Bonus Balance</p>
                 <p className="text-gold font-bold text-lg">₵{Number((profile as any)?.bonus_balance || 0).toFixed(2)}</p>
               </div>
             </div>
@@ -131,7 +131,7 @@ const Profile = () => {
           <div className="bg-card rounded-3xl border border-gold/10 p-8 space-y-3 text-center">
             <h3 className="font-serif text-lg font-bold text-foreground">Need Help?</h3>
             <p className="text-muted-foreground text-sm">
-              Our support team can help with orders, deliveries, refunds and account access.
+              Our support team can help with account access, deposits and withdrawals.
             </p>
             <a
               href="https://t.me/usersupportagent"

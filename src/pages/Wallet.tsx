@@ -23,16 +23,6 @@ const NETWORKS = [
   { id: "AIRTELTIGO", label: "AirtelTigo", logo: airteltigoLogo },
 ] as const;
 
-const TYPE_LABELS: Record<string, string> = {
-  deposit: "Wallet top-up",
-  withdrawal: "Withdrawal",
-  purchase: "Order payment",
-  admin_credit: "Account credit",
-  bonus_credit: "Shopping credit",
-};
-
-const CREDIT_TYPES = new Set(["deposit", "admin_credit", "bonus_credit"]);
-
 const Wallet = () => {
   const { user } = useAuth();
   const { toast } = useToast();
@@ -251,7 +241,7 @@ const Wallet = () => {
       return;
     }
     if (val > balance) {
-      toast({ title: "Insufficient cash balance", variant: "destructive" });
+      toast({ title: "Insufficient balance", variant: "destructive" });
       return;
     }
 
@@ -304,15 +294,13 @@ const Wallet = () => {
         <div className="max-w-2xl mx-auto mb-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-card rounded-3xl border border-gold/10 p-6 text-center">
             <WalletIcon className="text-gold mx-auto mb-3" size={36} />
-            <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Cash Balance</p>
+            <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Available Balance</p>
             <p className="text-4xl font-serif font-bold text-gradient-gold">₵{balance.toFixed(2)}</p>
-            <p className="text-muted-foreground text-xs mt-2">Refunds &amp; credits · withdrawable</p>
           </div>
           <div className="bg-card rounded-3xl border border-gold/10 p-6 text-center">
             <WalletIcon className="text-gold mx-auto mb-3" size={36} />
-            <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Shopping Balance</p>
+            <p className="text-muted-foreground text-xs uppercase tracking-wider mb-1">Bonus Balance</p>
             <p className="text-4xl font-serif font-bold text-gradient-gold">₵{bonusBalance.toFixed(2)}</p>
-            <p className="text-muted-foreground text-xs mt-2">Used to order products</p>
             {verifying && (
               <div className="mt-3 flex items-center justify-center gap-2 text-xs text-gold">
                 <Loader2 className="animate-spin" size={14} />
@@ -329,7 +317,7 @@ const Wallet = () => {
               onClick={() => setActiveTab("deposit")}
               className={`flex-1 py-3 text-sm font-semibold transition-colors ${activeTab === "deposit" ? "bg-gradient-gold text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
-              <ArrowDownCircle className="inline mr-2" size={18} /> Add Funds
+              <ArrowDownCircle className="inline mr-2" size={18} /> Deposit
             </button>
             <button
               onClick={() => setActiveTab("withdraw")}
@@ -420,12 +408,12 @@ const Wallet = () => {
               {loading
                 ? "Processing..."
                 : activeTab === "deposit"
-                ? "Add Funds"
+                ? "Recharge"
                 : "Request Withdrawal"}
             </button>
             {activeTab === "deposit" && parseFloat(amount) > 0 && (
               <div className="rounded-xl border border-gold/20 bg-gold/5 px-4 py-3 text-xs text-foreground/80 space-y-1">
-                <div className="flex justify-between"><span>Top-up amount</span><span className="font-semibold">₵{parseFloat(amount).toFixed(2)}</span></div>
+                <div className="flex justify-between"><span>Recharge amount</span><span className="font-semibold">₵{parseFloat(amount).toFixed(2)}</span></div>
                 <div className="flex justify-between"><span>Payment processing charge</span><span className="font-semibold">₵{paystackFee(parseFloat(amount)).toFixed(2)}</span></div>
                 <div className="flex justify-between border-t border-gold/20 pt-1"><span className="font-semibold text-gold">Total to pay</span><span className="font-bold text-gold">₵{grossUp(parseFloat(amount)).toFixed(2)}</span></div>
               </div>
@@ -438,8 +426,8 @@ const Wallet = () => {
             )}
             <p className="text-muted-foreground text-xs text-center">
               {activeTab === "deposit"
-                ? "Top-ups go to your shopping balance and are used to order any product in the catalogue. You'll be redirected to the secure AgriLink payment page to pay by Mobile Money."
-                : "Withdrawals are paid from your cash balance and processed within 24 hours."}
+                ? "Deposits top up your bonus balance, used to recharge products. You'll be redirected to the AGRILINK payment page to complete payment via Mobile Money."
+                : "Withdrawals are processed within 24 hours."}
             </p>
           </div>
           ) : (
@@ -451,12 +439,12 @@ const Wallet = () => {
 
             {transactions.length === 0 && !transactionsLoading ? (
               <div className="rounded-2xl border border-gold/10 bg-background/40 px-4 py-8 text-center text-sm text-muted-foreground">
-                No wallet activity yet.
+                No deposits or withdrawals yet.
               </div>
             ) : (
               <div className="space-y-3">
                 {transactions.map((tx) => {
-                  const isCredit = CREDIT_TYPES.has(tx.type);
+                  const isDeposit = tx.type === "deposit";
                   const created = new Date(tx.created_at).toLocaleString(undefined, {
                     month: "short",
                     day: "numeric",
@@ -467,21 +455,19 @@ const Wallet = () => {
                   return (
                     <div key={tx.id} className="flex items-center justify-between gap-4 rounded-2xl border border-gold/10 bg-background/40 px-4 py-3">
                       <div className="flex min-w-0 items-center gap-3">
-                        {isCredit ? (
+                        {isDeposit ? (
                           <ArrowDownCircle className="shrink-0 text-gold" size={22} />
                         ) : (
                           <ArrowUpCircle className="shrink-0 text-muted-foreground" size={22} />
                         )}
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-semibold text-foreground">
-                            {TYPE_LABELS[tx.type] ?? tx.type}
-                          </p>
+                          <p className="truncate text-sm font-semibold text-foreground capitalize">{tx.type}</p>
                           <p className="text-xs text-muted-foreground">{created}</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className={`text-sm font-bold ${isCredit ? "text-gold" : "text-foreground"}`}>
-                          {isCredit ? "+" : "−"}₵{tx.amount.toFixed(2)}
+                        <p className={`text-sm font-bold ${isDeposit ? "text-gold" : "text-foreground"}`}>
+                          {isDeposit ? "+" : "-"}₵{tx.amount.toFixed(2)}
                         </p>
                         <p className="text-xs text-muted-foreground capitalize">{tx.status}</p>
                       </div>

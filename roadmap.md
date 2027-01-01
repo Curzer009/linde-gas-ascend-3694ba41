@@ -1,7 +1,7 @@
 # Roadmap
-- [x] Replace email recovery with a public Help tab that submits grievances to Admin.
-- [x] Add secure, unique, single-use recovery passkeys beside every member name.
-- [x] Support passkey redemption and private delivery via @usersupportagent after ownership verification.
-- [x] Verify delivery, admin access controls, recovery and existing login with tests and browser checks.
+- [x] Restore AGRILINK's pre-storefront pages, product catalogue, wallet labels and referrals.
+- [x] Preserve dark-blue styling, account help, admin recovery and diagnostics; leave saved records unchanged.
+- [x] Match purchase validation to the restored products and deploy the updated payment functions.
+- [x] Verify restored pages, access restrictions and existing tests.
 
-Verification: 31 tests passed; live Help → Admin delivery and invalid/expired/revoked/used key rejection checked. Admin key display and successful password recovery were tested with simulated responses, not real account resets. Test records removed.
+Verification: 38 tests passed; browser checks cover home, mobile, protected products, referrals and expiry notice, wallet, profile support, account help and diagnostics. Payment functions deployed; no real purchases, payments or account records changed.
