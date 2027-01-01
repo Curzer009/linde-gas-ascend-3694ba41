@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@300;400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -104,7 +104,7 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
     background-image:
       radial-gradient(ellipse 80% 60% at 50% 0%, hsl(214 72% 60% / 0.07), transparent 70%),
       radial-gradient(ellipse 120% 80% at 50% 120%, hsl(220 40% 17% / 0.55), transparent 70%),
@@ -118,9 +118,9 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
     color: hsl(var(--heading));
-    letter-spacing: 0.035em;
+    letter-spacing: -0.025em;
   }
 
   .cine h1, .cine h2, .cine h3, .cine h4, .cine h5, .cine h6 {
