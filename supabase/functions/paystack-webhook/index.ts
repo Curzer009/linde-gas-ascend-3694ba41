@@ -1,10 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-paystack-signature",
-};
+import { corsHeaders as sdkCorsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { referenceMode, secretName, settlementPolicy } from "../_shared/paystackMode.ts";
+const corsHeaders = { ...sdkCorsHeaders, "Access-Control-Allow-Headers": `${sdkCorsHeaders["Access-Control-Allow-Headers"]}, x-paystack-signature` };
 
 const REWARD_MAP: Record<number, number> = {
   80: 15,
@@ -46,13 +44,19 @@ Deno.serve(async (req) => {
   try {
     const signature = req.headers.get("x-paystack-signature");
     const body = await req.text();
-    const secret = Deno.env.get("PAYSTACK_SECRET_KEY")!;
-
-    if (!signature || !(await verifySignature(body, signature, secret))) {
+    const event = JSON.parse(body);
+    const reference = event?.data?.reference;
+    if (typeof reference !== "string" || reference.length > 200) return new Response("Ignored", { headers: corsHeaders });
+    const mode = referenceMode(reference);
+    const secret = Deno.env.get(secretName(mode));
+    if (!secret || !signature || !(await verifySignature(body, signature, secret))) {
       return new Response("Invalid signature", { status: 401, headers: corsHeaders });
     }
-
-    const event = JSON.parse(body);
+    settlementPolicy(mode, event.data.domain);
+    // Test events are acknowledged but never touch financial or access records.
+    if (mode === "test") return new Response(JSON.stringify({ received: true, mode }), {
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
 
     if (event.event === "charge.success") {
       const reference = event.data.reference;

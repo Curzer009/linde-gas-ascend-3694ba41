@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { ArrowDownCircle, ArrowUpCircle, Wallet as WalletIcon, Loader2, ReceiptText } from "lucide-react";
 import DashboardNav from "@/components/DashboardNav";
@@ -28,6 +29,16 @@ const Wallet = () => {
   const { toast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
+  const paymentConfig = useQuery({
+    queryKey: ["paystack-mode", user?.id],
+    enabled: Boolean(user),
+    staleTime: 0,
+    queryFn: async () => {
+      const { data, error } = await supabase.functions.invoke("paystack-checkout", { body: { action: "config" } });
+      if (error) throw error;
+      return data as { mode: "test" | "live"; configured: boolean; public_key: string | null };
+    },
+  });
   const [balance, setBalance] = useState(0);
   const [bonusBalance, setBonusBalance] = useState(0);
   const [amount, setAmount] = useState("");
@@ -101,6 +112,7 @@ const Wallet = () => {
     const verify = async () => {
       let credited = false;
       let lastAmount: number | null = null;
+      let testConfirmed = false;
 
       // Poll up to 6 times (covers race with webhook + Paystack confirmation)
       for (let attempt = 0; attempt < 6 && !cancelled; attempt++) {
@@ -111,6 +123,10 @@ const Wallet = () => {
           );
           if (error) throw error;
           if (data?.success) {
+            if (data.mode === "test") {
+              testConfirmed = true;
+              break;
+            }
             credited = data.credited;
             lastAmount = data.amount ?? null;
             if (typeof data.balance === "number") setBonusBalance(data.balance);
@@ -133,7 +149,9 @@ const Wallet = () => {
       searchParams.delete("trxref");
       setSearchParams(searchParams, { replace: true });
 
-      if (credited) {
+      if (testConfirmed) {
+        toast({ title: "Test payment confirmed", description: "No real money was charged. Your real balances and referral rewards are unchanged." });
+      } else if (credited) {
         toast({
           title: "Payment successful",
           description:
@@ -168,7 +186,7 @@ const Wallet = () => {
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("paystack-checkout", {
-        body: { amount: val, productName: "Wallet Deposit" },
+        body: { amount: val, productName: "Wallet Deposit", origin: window.location.origin },
       });
       if (error) throw error;
       if (data?.error) throw new Error(data.error);
@@ -291,6 +309,13 @@ const Wallet = () => {
         </div>
 
         {/* Balance Cards */}
+        <div role="status" className="max-w-2xl mx-auto mb-6 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-sm text-foreground">
+          {paymentConfig.isPending ? "Checking payment mode…" : paymentConfig.isError ? "Payment mode unavailable. Please refresh before making a payment." : <>
+            <strong>{paymentConfig.data?.mode === "test" ? "Paystack Test Mode" : "Paystack Live Mode"}</strong>
+            <p className="mt-1 text-muted-foreground">{paymentConfig.data?.mode === "test" ? "Test payments only. They do not add real funds, activate products, or earn referral rewards." : "Real payments are enabled."}</p>
+            {!paymentConfig.data?.configured && <p className="mt-1 text-destructive">This payment mode needs to be configured before checkout.</p>}
+          </>}
+        </div>
         <div className="max-w-2xl mx-auto mb-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="bg-card rounded-3xl border border-gold/10 p-6 text-center">
             <WalletIcon className="text-gold mx-auto mb-3" size={36} />
@@ -402,7 +427,7 @@ const Wallet = () => {
             )}
             <button
               onClick={activeTab === "deposit" ? handleDeposit : handleWithdraw}
-              disabled={loading}
+              disabled={loading || (activeTab === "deposit" && (!paymentConfig.data?.configured || paymentConfig.isError))}
               className="w-full py-4 rounded-xl bg-gradient-gold text-primary-foreground font-bold text-base hover:opacity-90 transition-opacity disabled:opacity-50"
             >
               {loading

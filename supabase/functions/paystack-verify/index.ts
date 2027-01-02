@@ -1,10 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { z } from "npm:zod@3";
+import { referenceMode, secretName, settlementPolicy } from "../_shared/paystackMode.ts";
 
 const REWARD_MAP: Record<number, number> = {
   80: 15,
@@ -34,14 +32,13 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
     const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
     const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-    const paystackSecretKey = Deno.env.get("PAYSTACK_SECRET_KEY");
 
-    if (!supabaseUrl || !anonKey || !serviceRoleKey || !paystackSecretKey) {
+
+    if (!supabaseUrl || !anonKey || !serviceRoleKey) {
       console.error("paystack-verify config missing", {
         hasSupabaseUrl: Boolean(supabaseUrl),
         hasAnonKey: Boolean(anonKey),
         hasServiceRoleKey: Boolean(serviceRoleKey),
-        hasPaystackSecretKey: Boolean(paystackSecretKey),
       });
       return new Response(JSON.stringify({ error: "Payment verification is not configured correctly" }), {
         status: 500,
@@ -70,13 +67,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { reference } = await req.json();
-    if (!reference || typeof reference !== "string") {
-      return new Response(JSON.stringify({ error: "Missing reference" }), {
-        status: 400,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const parsed = z.object({ reference: z.string().regex(/^[A-Za-z0-9_.=-]+$/).max(200) }).safeParse(await req.json());
+    if (!parsed.success) return new Response(JSON.stringify({ error: "Invalid reference" }), {
+      status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+    const { reference } = parsed.data;
+    const mode = referenceMode(reference);
+    const paystackSecretKey = Deno.env.get(secretName(mode));
+    if (!paystackSecretKey) throw new Error("Payment mode is not configured");
 
     // Verify with Paystack
     const verifyRes = await fetch(
@@ -89,7 +87,7 @@ Deno.serve(async (req) => {
     );
     if (!verifyRes.ok) {
       const body = await verifyRes.text();
-      console.error("Paystack verify failed", verifyRes.status, body);
+      console.error("Paystack verify failed", verifyRes.status);
       return new Response(JSON.stringify({ success: false, status: "failed" }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -108,6 +106,15 @@ Deno.serve(async (req) => {
     }
 
     const tx = verifyData.data;
+    settlementPolicy(mode, tx.domain);
+    if (tx.metadata?.user_id !== user.id) return new Response(JSON.stringify({ error: "Reference does not belong to user" }), {
+      status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+    if (mode === "test") return new Response(JSON.stringify({
+      success: true, mode, credited: false, amount: Number(tx.metadata?.net_amount || tx.amount / 100),
+      message: "Test payment confirmed. Real balances and rewards are unchanged.",
+    }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
     const amountInCedis = Number(tx.metadata?.net_amount) > 0
       ? Number(tx.metadata.net_amount)
       : tx.amount / 100;

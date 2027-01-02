@@ -1,10 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
+import { settlementPolicy } from "../_shared/paystackMode.ts";
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -102,6 +99,9 @@ Deno.serve(async (req) => {
     if (!payload?.status || !data) {
       return json({ error: "Transaction could not be verified." }, 400);
     }
+
+    // Manual deposits can only settle real, live payments.
+    settlementPolicy("live", data.domain);
 
     // 1. Successful / confirmed
     if (String(data.status).toLowerCase() !== "success") {
